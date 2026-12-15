@@ -22,3 +22,20 @@ def test_get_nonexistent_product():
 
     body = response.json()
     assert "Product with id '999999' not found" in body["message"]
+
+
+def test_create_product():
+    payload = {
+        "title": "iphone",
+        "price": 100000
+    }
+
+    response = requests.post(f"{BASE_URL}/products/add", json=payload, timeout=10)
+
+    assert response.status_code == 201
+
+    body = response.json()
+
+    assert body.get("id") is not None
+    assert body.get("title") == "iphone"
+    assert body.get("price") == 100000
