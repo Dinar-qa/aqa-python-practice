@@ -37,5 +37,33 @@ def test_create_product():
     body = response.json()
 
     assert body.get("id") is not None
-    assert body.get("title") == "iphone"
-    assert body.get("price") == 100000
+    assert body.get("title") == payload["title"]
+    assert body.get("price") == payload["price"]
+
+
+def test_update_product():
+    payload = {
+        "title": "samsung",
+        "price": 200000
+    }
+
+    response = requests.put(f"{BASE_URL}/products/1", json=payload, timeout=10)
+
+    assert response.status_code == 200
+
+    body = response.json()
+
+    assert body.get("id") == 1
+    assert body.get("title") == payload["title"]
+    assert body.get("price") == payload["price"]
+
+
+def test_delete_product():
+    response = requests.delete(f"{BASE_URL}/products/1", timeout=10)
+
+    assert response.status_code == 200
+
+    body = response.json()
+    assert body.get("id") == 1
+    assert body.get("isDeleted") is True
+    assert body.get("deletedOn") is not None
