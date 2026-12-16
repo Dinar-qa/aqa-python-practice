@@ -1,4 +1,5 @@
 import pytest
+from schemas.product import Product
 
 BASE_URL = "https://dummyjson.com"
 
@@ -9,10 +10,11 @@ def test_get_single_product(api_session):
     assert response.status_code == 200
 
     body = response.json()
+    product = Product.model_validate(body)
 
-    assert body["id"] == 1
-    assert body["title"] == "Essence Mascara Lash Princess"
-    assert body.get("price", 0) > 0
+    assert product.id == 1
+    assert product.title == "Essence Mascara Lash Princess"
+    assert product.price > 0
 
 
 def test_get_nonexistent_product(api_session):
@@ -76,5 +78,7 @@ def test_get_products_by_id(api_session, product_id):
     assert response.status_code == 200
 
     body = response.json()
-    assert body.get("id") == product_id
-    assert body.get("price", 0) > 0
+    product = Product.model_validate(body)
+
+    assert product.id == product_id
+    assert product.price > 0
