@@ -1,4 +1,5 @@
 import requests
+import pytest
 
 BASE_URL = "https://dummyjson.com"
 
@@ -67,3 +68,14 @@ def test_delete_product():
     assert body.get("id") == 1
     assert body.get("isDeleted") is True
     assert body.get("deletedOn") is not None
+
+
+@pytest.mark.parametrize("product_id", [1, 2, 3])
+def test_get_products_by_id(product_id):
+    response = requests.get(f"{BASE_URL}/products/{product_id}", timeout=10)
+
+    assert response.status_code == 200
+
+    body = response.json()
+    assert body.get("id") == product_id
+    assert body.get("price", 0) > 0
