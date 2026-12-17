@@ -1,11 +1,9 @@
 import pytest
 from schemas.product import Product
 
-BASE_URL = "https://dummyjson.com"
 
-
-def test_get_single_product(api_session):
-    response = api_session.get(f"{BASE_URL}/products/1", timeout=10)
+def test_get_single_product(products_client):
+    response = products_client.get_product(1)
 
     assert response.status_code == 200
 
@@ -17,8 +15,8 @@ def test_get_single_product(api_session):
     assert product.price > 0
 
 
-def test_get_nonexistent_product(api_session):
-    response = api_session.get(f"{BASE_URL}/products/999999", timeout=10)
+def test_get_nonexistent_product(products_client):
+    response = products_client.get_product(999999)
 
     assert response.status_code == 404
 
@@ -26,13 +24,13 @@ def test_get_nonexistent_product(api_session):
     assert "Product with id '999999' not found" in body["message"]
 
 
-def test_create_product(api_session):
+def test_create_product(products_client):
     payload = {
         "title": "iphone",
         "price": 100000
     }
 
-    response = api_session.post(f"{BASE_URL}/products/add", json=payload, timeout=10)
+    response = products_client.create_product(payload)
 
     assert response.status_code == 201
 
@@ -43,13 +41,13 @@ def test_create_product(api_session):
     assert body.get("price") == payload["price"]
 
 
-def test_update_product(api_session):
+def test_update_product(products_client):
     payload = {
         "title": "samsung",
         "price": 200000
     }
 
-    response = api_session.put(f"{BASE_URL}/products/1", json=payload, timeout=10)
+    response = products_client.update_product(1, payload)
 
     assert response.status_code == 200
 
@@ -60,8 +58,8 @@ def test_update_product(api_session):
     assert body.get("price") == payload["price"]
 
 
-def test_delete_product(api_session):
-    response = api_session.delete(f"{BASE_URL}/products/1", timeout=10)
+def test_delete_product(products_client):
+    response = products_client.delete_product(1)
 
     assert response.status_code == 200
 
@@ -72,8 +70,8 @@ def test_delete_product(api_session):
 
 
 @pytest.mark.parametrize("product_id", [1, 2, 3])
-def test_get_products_by_id(api_session, product_id):
-    response = api_session.get(f"{BASE_URL}/products/{product_id}", timeout=10)
+def test_get_products_by_id(products_client, product_id):
+    response = products_client.get_product(product_id)
 
     assert response.status_code == 200
 
