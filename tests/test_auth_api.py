@@ -1,7 +1,10 @@
+from config import TEST_USERNAME, TEST_PASSWORD
+
+
 def test_login_and_get_current_user(auth_client):
     payload = {
-        "username": "emilys",
-        "password": "emilyspass"
+        "username": TEST_USERNAME,
+        "password": TEST_PASSWORD
     }
 
     login_response = auth_client.login(payload)
