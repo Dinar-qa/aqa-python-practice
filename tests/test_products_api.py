@@ -24,10 +24,10 @@ def test_get_nonexistent_product(products_client):
     assert "Product with id '999999' not found" in body["message"]
 
 
-def test_create_product(products_client):
+def test_create_product(products_client, fake):
     payload = {
-        "title": "iphone",
-        "price": 100000
+        "title": fake.word(),
+        "price": fake.random_int(min=10, max=100)
     }
 
     response = products_client.create_product(payload)
@@ -41,10 +41,10 @@ def test_create_product(products_client):
     assert body.get("price") == payload["price"]
 
 
-def test_update_product(products_client):
+def test_update_product(products_client, fake):
     payload = {
-        "title": "samsung",
-        "price": 200000
+        "title": fake.word(),
+        "price": fake.random_int(min=10, max=100)
     }
 
     response = products_client.update_product(1, payload)
