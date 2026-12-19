@@ -2,6 +2,7 @@ import pytest
 from schemas.product import Product
 
 
+@pytest.mark.smoke
 def test_get_single_product(products_client):
     response = products_client.get_product(1)
 
@@ -15,6 +16,7 @@ def test_get_single_product(products_client):
     assert product.price > 0
 
 
+@pytest.mark.regression
 def test_get_nonexistent_product(products_client):
     response = products_client.get_product(999999)
 
@@ -24,6 +26,7 @@ def test_get_nonexistent_product(products_client):
     assert "Product with id '999999' not found" in body["message"]
 
 
+@pytest.mark.regression
 def test_create_product(products_client, fake):
     payload = {
         "title": fake.word(),
@@ -41,6 +44,7 @@ def test_create_product(products_client, fake):
     assert body.get("price") == payload["price"]
 
 
+@pytest.mark.regression
 def test_update_product(products_client, fake):
     payload = {
         "title": fake.word(),
@@ -58,6 +62,7 @@ def test_update_product(products_client, fake):
     assert body.get("price") == payload["price"]
 
 
+@pytest.mark.regression
 def test_delete_product(products_client):
     response = products_client.delete_product(1)
 
@@ -69,6 +74,7 @@ def test_delete_product(products_client):
     assert body.get("deletedOn") is not None
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("product_id", [1, 2, 3])
 def test_get_products_by_id(products_client, product_id):
     response = products_client.get_product(product_id)

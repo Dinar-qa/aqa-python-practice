@@ -1,6 +1,8 @@
 from config import TEST_USERNAME, TEST_PASSWORD
+import pytest
 
 
+@pytest.mark.smoke
 def test_login_and_get_current_user(auth_client):
     payload = {
         "username": TEST_USERNAME,
@@ -23,6 +25,7 @@ def test_login_and_get_current_user(auth_client):
     assert body.get("username") == payload["username"]
 
 
+@pytest.mark.regression
 def test_get_current_user_without_token(auth_client):
     auth_response = auth_client.get_current_user()
 
