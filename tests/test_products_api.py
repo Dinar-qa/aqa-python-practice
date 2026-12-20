@@ -1,7 +1,7 @@
 import allure
 import pytest
 
-from schemas.product import Product
+from schemas.product import Product, ProductsResponse
 
 
 @allure.feature("Products")
@@ -116,8 +116,11 @@ def test_products_pagination(products_client):
     assert response.status_code == 200
 
     body = response.json()
-    assert len(body["products"]) == 5
-    assert body["limit"] == 5
-    assert body["skip"] == 10
-    assert body["total"] > 0
+    data = ProductsResponse.model_validate(body)
+
+    assert len(data.products) == 5
+    assert data.limit == 5
+    assert data.skip == 10
+    assert data.total > 0
+    assert data.products[0].id > 10
 
