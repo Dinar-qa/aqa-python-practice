@@ -7,11 +7,12 @@ class BaseClient:
         self.base_url = base_url
         self.timeout = timeout
 
-    def _request(self, method, path, json=None, headers=None):
+    def _request(self, method, path, params=None, json=None, headers=None):
         url = f"{self.base_url}{path}"
         response = self.session.request(
             method=method,
             url=url,
+            params=params,
             json=json,
             headers=headers,
             timeout=self.timeout
@@ -19,7 +20,7 @@ class BaseClient:
 
         allure.attach(
             body=(
-                f"URL: {method} {url}\n"
+                f"URL: {method} {response.url}\n"
                 f"Request JSON: {json}\n"
                 f"Status: {response.status_code}\n"
                 f"Response: {response.text}"

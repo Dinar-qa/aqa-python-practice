@@ -14,3 +14,6 @@ class ProductsClient(BaseClient):
 
     def delete_product(self, product_id):
         return self._request("DELETE", f"/products/{product_id}")
+
+    def get_products(self, params=None):
+        return self._request("GET", "/products", params=params)

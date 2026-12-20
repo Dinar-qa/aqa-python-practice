@@ -100,3 +100,24 @@ def test_get_products_by_id(products_client, product_id):
 
     assert product.id == product_id
     assert product.price > 0
+
+
+@allure.feature("Products")
+@allure.title("Get products with pagination")
+@pytest.mark.regression
+def test_products_pagination(products_client):
+    params = {
+        "limit": 5,
+        "skip": 10
+    }
+
+    response = products_client.get_products(params)
+
+    assert response.status_code == 200
+
+    body = response.json()
+    assert len(body["products"]) == 5
+    assert body["limit"] == 5
+    assert body["skip"] == 10
+    assert body["total"] > 0
+
