@@ -1,16 +1,14 @@
-class AuthClient:
-    def __init__(self, session, base_url):
-        self.session = session
-        self.base_url = base_url
+from clients.base_client import BaseClient
+
+
+class AuthClient(BaseClient):
 
     def login(self, payload):
-        return self.session.post(f"{self.base_url}/auth/login", json=payload, timeout=10)
+        return self._request("POST", "/auth/login", json=payload)
 
     def get_current_user(self, token=None):
         headers = None
         if token:
             headers = {"Authorization": f"Bearer {token}"}
 
-        return self.session.get(f"{self.base_url}/auth/me", headers=headers, timeout=10)
-
-
+        return self._request("GET", "/auth/me", headers=headers)

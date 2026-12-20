@@ -1,16 +1,16 @@
-class ProductsClient:
-    def __init__(self, session, base_url):
-        self.session = session
-        self.base_url = base_url
+from clients.base_client import BaseClient
+
+
+class ProductsClient(BaseClient):
 
     def get_product(self, product_id):
-        return self.session.get(f"{self.base_url}/products/{product_id}", timeout=10)
+        return self._request("GET", f"/products/{product_id}")
 
     def create_product(self, payload):
-        return self.session.post(f"{self.base_url}/products/add", json=payload, timeout=10)
+        return self._request("POST", "/products/add", json=payload)
 
     def update_product(self, product_id, payload):
-        return self.session.put(f"{self.base_url}/products/{product_id}", json=payload, timeout=10)
+        return self._request("PUT", f"/products/{product_id}", json=payload)
 
     def delete_product(self, product_id):
-        return self.session.delete(f"{self.base_url}/products/{product_id}", timeout=10)
+        return self._request("DELETE", f"/products/{product_id}")
